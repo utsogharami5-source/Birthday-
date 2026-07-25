@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sis ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient layers -->
+<div class="grain"></div>
+<canvas id="confetti-canvas"></canvas>
+<div id="hearts-layer" aria-hidden="true"></div>
+
+<!-- ============ WELCOME SCREEN ============ -->
+<section id="welcome" class="welcome">
+  <div class="welcome__glow"></div>
+  <div class="welcome__card">
+    <div class="welcome__gift">🎁</div>
+    <p class="welcome__eyebrow">a special surprise</p>
+    <h1 class="welcome__title">Someone has a gift<br>waiting for you</h1>
+    <p class="welcome__sub">Open it whenever you're ready, Rani ❤️</p>
+    <button id="open-btn" class="btn btn--primary">
+      <span>Open Your Surprise</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ MAIN EXPERIENCE ============ -->
+<main id="main" class="main" hidden>
+
+  <!-- Hero / Letter -->
+  <section class="hero">
+    <p class="eyebrow reveal">for my sister, on her day</p>
+    <h1 class="hero__title reveal">Happy Birthday,<br><span>Sis</span> <span class="heart-icon">❤️</span></h1>
+
+    <div class="letter glass reveal">
+      <div class="letter__mark">✦</div>
+      <p id="letter-text" class="letter__text"></p>
+      <span id="letter-cursor" class="letter__cursor">|</span>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section">
+    <p class="eyebrow reveal">a few of my favorites</p>
+    <h2 class="section-title reveal">Memories With You</h2>
+
+    <div class="slideshow glass reveal" id="slideshow">
+      <div class="slideshow__track" id="slideshow-track">
+        <img src="images/1.jpg" class="slide active" alt="Memory 1" data-index="0">
+        <img src="images/2.jpg" class="slide" alt="Memory 2" data-index="1">
+        <img src="images/3.jpg" class="slide" alt="Memory 3" data-index="2">
+        <img src="images/4.jpg" class="slide" alt="Memory 4" data-index="3">
+        <img src="images/5.jpg" class="slide" alt="Memory 5" data-index="4">
+        <img src="images/6.jpg" class="slide" alt="Memory 6" data-index="5">
+      </div>
+      <div class="slideshow__vignette"></div>
+      <button class="slide-nav slide-nav--prev" id="prev-slide" aria-label="Previous photo">‹</button>
+      <button class="slide-nav slide-nav--next" id="next-slide" aria-label="Next photo">›</button>
+      <div class="slideshow__dots" id="slide-dots"></div>
+    </div>
+
+    <p class="gallery-hint reveal">tap a photo to see it full-screen</p>
+  </section>
+
+  <!-- Celebrate -->
+  <section class="celebrate-section">
+    <p class="eyebrow reveal">before you go</p>
+    <h2 class="section-title reveal">One More Time, Sis</h2>
+    <p class="celebrate-copy reveal">Press it as many times as you like. You deserve every bit of it.</p>
+
+    <div class="celebrate-actions reveal">
+      <button id="celebrate-btn" class="btn btn--primary">
+        <span>Celebrate 🎉</span>
+      </button>
+      <button id="restart-btn" class="btn btn--ghost">
+        <span>Restart</span>
+      </button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>made with ❤️ by your brother, Utsho</p>
+  </footer>
+</main>
+
+<!-- Fullscreen viewer -->
+<div id="lightbox" class="lightbox" hidden>
+  <button id="lightbox-close" class="lightbox__close" aria-label="Close">×</button>
+  <img id="lightbox-img" src="" alt="Full-screen memory">
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
