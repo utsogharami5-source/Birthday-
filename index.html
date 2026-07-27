@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Wife ❤️ | শুভ জন্মদিন অর্ধাঙ্গিনী</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient Particle & Canvas Layers -->
+<div class="grain"></div>
+<canvas id="particle-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+<div id="hearts-layer" aria-hidden="true"></div>
+
+<!-- Watermark Badge ("Made by Utso Gharami") -->
+<div class="watermark-badge">
+  <span>Made by <a href="https://utsoportfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Utso Gharami</a></span>
+</div>
+
+<!-- Top Header -->
+<header class="app-header" id="app-header">
+  <div class="logo">
+    <svg class="svg-icon logo__heart" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <span class="logo__text">My Beloved Wife</span>
+  </div>
+  
+  <div class="header-actions">
+    <button id="sound-toggle-btn" class="icon-btn" title="Toggle Birthday Music">
+      <svg id="sound-icon-on" class="svg-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>
+      <svg id="sound-icon-off" class="svg-icon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+        <path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73l4.27 4.27C14.79 20.8 14.41 21 14 21c-2.21 0-4-1.79-4-4v-1.73L4.27 3zM14 7h4V3h-6v5.18l2 2V7z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- Bottom Floating Navigation Dock -->
+<nav class="nav-dock" aria-label="Main Navigation">
+  <button class="nav-btn active" data-target="page-letter" title="Love Letter">
+    <svg class="svg-icon nav-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+      <polyline points="22,6 12,13 2,6"/>
+    </svg>
+    <span class="nav-btn__label">চিঠি</span>
+  </button>
+  <button class="nav-btn" data-target="page-puzzles" title="Love Puzzles">
+    <svg class="svg-icon nav-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19.43 12.98A7.79 7.79 0 0 0 19.5 12a7.79 7.79 0 0 0-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
+    </svg>
+    <span class="nav-btn__label">ধাঁধা</span>
+  </button>
+  <button class="nav-btn" data-target="page-gallery" title="Our Memories">
+    <svg class="svg-icon nav-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+      <circle cx="12" cy="13" r="4"/>
+    </svg>
+    <span class="nav-btn__label">স্মৃতি</span>
+  </button>
+  <button class="nav-btn" data-target="page-story" title="Love Story">
+    <svg class="svg-icon nav-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/>
+      <line x1="16" y1="17" x2="8" y2="17"/>
+      <polyline points="10 9 9 9 8 9"/>
+    </svg>
+    <span class="nav-btn__label">গল্প</span>
+  </button>
+  <button class="nav-btn" data-target="page-celebrate" title="Celebration">
+    <svg class="svg-icon nav-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>
+    <span class="nav-btn__label">উৎসব</span>
+  </button>
+</nav>
+
+<!-- ============ WELCOME SCREEN ============ -->
+<section id="welcome" class="welcome">
+  <div class="welcome__glow"></div>
+  <div class="welcome__card glass">
+    <div class="welcome__gift-svg" id="welcome-gift">
+      <svg viewBox="0 0 64 64" fill="none" class="gift-svg-icon">
+        <rect x="8" y="24" width="48" height="34" rx="4" fill="url(#giftGrad)" stroke="#ffd700" stroke-width="2"/>
+        <path d="M8 24h48v8H8z" fill="#ff2a6d"/>
+        <path d="M32 24v34" stroke="#ffd700" stroke-width="4"/>
+        <path d="M32 24C24 16 16 20 22 24h10zM32 24C40 16 48 20 42 24H32z" fill="#ffd700"/>
+        <defs>
+          <linearGradient id="giftGrad" x1="8" y1="24" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2b0b1e"/>
+            <stop offset="1" stop-color="#e91e63"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <p class="welcome__eyebrow">A Special Surprise For My Dearest Wife</p>
+    <h1 class="welcome__title">আমার প্রিয়তমা স্ত্রী,<br>তোমার জন্য একটি ভালোবাসা মাখা উপহার</h1>
+    <p class="welcome__sub">আমার অর্ধাঙ্গিনী ও জীবনসঙ্গিনীর জন্য হৃদয়ের সবটুকু ভালোবাসা...</p>
+    <button id="open-btn" class="btn btn--primary btn--glow">
+      <span>ভালোবাসার বাক্সটি খোলো</span>
+      <svg class="svg-icon-inline" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ============ MAIN CONTENT CONTAINER ============ -->
+<main id="main" class="main" hidden>
+
+  <!-- ================= PAGE 1: LOVE LETTER (চিঠি) ================= -->
+  <section id="page-letter" class="page-section active">
+    <div class="hero-header text-center">
+      <p class="eyebrow fade-in">Happy Birthday, My Beloved Wife</p>
+      <h1 class="hero__title fade-in">শুভ জন্মদিন, <span class="text-gradient">আমার প্রিয়তমা স্ত্রী</span></h1>
+      <p class="hero__subtitle fade-in">আমার জীবনের সবচেয়ে বড় আশীর্বাদ ও অর্ধাঙ্গিনীর জন্য অনুভূতির খোলা চিঠি...</p>
+    </div>
+
+    <!-- Interactive Envelope & Letter -->
+    <div class="envelope-wrapper fade-in">
+      <div class="envelope" id="envelope">
+        <div class="envelope__front">
+          <div class="envelope__seal" id="envelope-seal">
+            <svg class="svg-icon-large" viewBox="0 0 24 24" fill="#ff2a6d">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <p class="envelope__label">চিঠিটি খুলতে এখানে চাপ দাও</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-card glass fade-in" id="letter-card">
+      <div class="letter-header">
+        <div class="letter__mark">✦</div>
+        <span class="letter__date">আজকের এই বিশেষ দিনটি শুধুই তোমার</span>
+      </div>
+      <div class="letter__body">
+        <p id="letter-text" class="letter__text bangla-font"></p>
+        <span id="letter-cursor" class="letter__cursor">|</span>
+      </div>
+
+      <div class="letter__footer">
+        <button id="kiss-btn" class="btn btn--ghost btn--small">
+          <span>একটি মিষ্টি ভালোবাসা পাঠাও</span>
+          <svg class="svg-icon-inline" viewBox="0 0 24 24" fill="#ff758c"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </button>
+        <div class="signature">
+          <span>তোমার স্বামী,</span>
+          <h3 class="signature__name">উৎস</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PAGE 2: LOVE PUZZLES (ধাঁধা) ================= -->
+  <section id="page-puzzles" class="page-section">
+    <div class="hero-header text-center">
+      <p class="eyebrow fade-in">Fun Romantic Games</p>
+      <h1 class="hero__title fade-in"><span class="text-gradient">আমাদের ৪টি মিষ্টি ধাঁধা</span></h1>
+      <p class="hero__subtitle fade-in">ধাঁধাগুলো সমাধান করো এবং ভালোবাসার মিষ্টি সব উপহার আনলক করো!</p>
+    </div>
+
+    <!-- Puzzle Tabs -->
+    <div class="puzzle-tabs">
+      <button class="puzzle-tab active" data-game="game-memory">
+        <span>স্মৃতির কার্ড</span>
+      </button>
+      <button class="puzzle-tab" data-game="game-cipher">
+        <span>শব্দ মিলানো</span>
+      </button>
+      <button class="puzzle-tab" data-game="game-maze">
+        <span>ভালোবাসার পথ</span>
+      </button>
+      <button class="puzzle-tab" data-game="game-quiz">
+        <span>প্রেমের পরীক্ষা</span>
+      </button>
+    </div>
+
+    <!-- Game 1: Memory Match -->
+    <div id="game-memory" class="game-container glass active">
+      <div class="game-header">
+        <h3>স্মৃতির কার্ড মেলানো খেলা</h3>
+        <p>একজোড়া কার্ড মিলিয়ে মিলিয়ে আমাদের ভালোবাসার সকল প্রতীক খুঁজে বের করো!</p>
+        <div class="game-stats">
+          <span>স্কোর: <strong id="memory-score">0</strong></span>
+          <span>চাল: <strong id="memory-moves">0</strong></span>
+        </div>
+      </div>
+      <div class="memory-grid" id="memory-grid"></div>
+      <div class="game-controls">
+        <button id="memory-reset" class="btn btn--ghost">নতুন করে শুরু করো</button>
+      </div>
+    </div>
+
+    <!-- Game 2: Word Cipher -->
+    <div id="game-cipher" class="game-container glass">
+      <div class="game-header">
+        <h3>শব্দ উনস্ক্র্যাম্বল (Love Word Unscramble)</h3>
+        <p>এলোমেলো বর্ণগুলো সাজিয়ে ভালোবাসার গোপন শব্দ আবিষ্কার করো!</p>
+        <div class="game-stats">
+          <span>লেভেল: <strong id="cipher-level">1/4</strong></span>
+        </div>
+      </div>
+      <div class="cipher-box">
+        <div class="scrambled-word" id="scrambled-word">ভ-া-ল-ো-ব-া-স-ি</div>
+        <p class="cipher-hint" id="cipher-hint">হিন্ট: আমার হৃদয়ের সবচেয়ে বড় সত্য...</p>
+        <div class="cipher-input-group">
+          <input type="text" id="cipher-input" placeholder="সঠিক শব্দটি লেখো..." autocomplete="off">
+          <button id="cipher-submit" class="btn btn--primary">উত্তর দাও</button>
+        </div>
+        <p id="cipher-feedback" class="cipher-feedback"></p>
+      </div>
+    </div>
+
+    <!-- Game 3: Heart Collector Maze -->
+    <div id="game-maze" class="game-container glass">
+      <div class="game-header">
+        <h3>ভালোবাসার পথ (Heart Collector Maze)</h3>
+        <p>তীর চিহ্ন দিয়ে তোমার হৃদয়কে চালনা করে স্বামীর হৃদয়ের কাছে নিয়ে যাও!</p>
+      </div>
+      <div class="maze-board-container">
+        <div class="maze-board" id="maze-board"></div>
+      </div>
+      <div class="maze-controls">
+        <button class="maze-btn" data-dir="up">▲</button>
+        <div class="maze-row">
+          <button class="maze-btn" data-dir="left">◄</button>
+          <button class="maze-btn" data-dir="down">▼</button>
+          <button class="maze-btn" data-dir="right">►</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game 4: Love Quiz -->
+    <div id="game-quiz" class="game-container glass">
+      <div class="game-header">
+        <h3>আমাদের দাম্পত্য ও ভালোবাসার পরীক্ষা</h3>
+        <p>দেখা যাক তুমি আমাদের সম্পর্কে কতটা মনে রেখেছ!</p>
+      </div>
+      <div class="quiz-box" id="quiz-box">
+        <h4 id="quiz-question" class="quiz-question">প্রশ্ন ১: আমার কাছে তোমার সবচেয়ে সুন্দর জিনিস কোনটি?</h4>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback"></p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ================= PAGE 3: MEMORIES GALLERY (স্মৃতি) ================= -->
+  <section id="page-gallery" class="page-section">
+    <div class="hero-header text-center">
+      <p class="eyebrow fade-in">Sweet Captured Moments</p>
+      <h1 class="hero__title fade-in"><span class="text-gradient">আমাদের মিষ্টি সংসার ও স্মৃতি</span></h1>
+      <p class="hero__subtitle fade-in">তোমার সাথে কাটানো প্রতিটি দিন আমার জীবনের সেরা উপহার...</p>
+    </div>
+
+    <!-- Slideshow Feature -->
+    <div class="slideshow glass fade-in" id="slideshow">
+      <span class="photo-watermark">Reference Image</span>
+      <div class="slideshow__track" id="slideshow-track">
+        <img src="images/1.jpg" class="slide active" alt="Sweet Memory 1" data-index="0">
+        <img src="images/2.jpg" class="slide" alt="Sweet Memory 2" data-index="1">
+        <img src="images/3.jpg" class="slide" alt="Sweet Memory 3" data-index="2">
+        <img src="images/4.jpg" class="slide" alt="Sweet Memory 4" data-index="3">
+        <img src="images/5.jpg" class="slide" alt="Sweet Memory 5" data-index="4">
+        <img src="images/6.jpg" class="slide" alt="Sweet Memory 6" data-index="5">
+      </div>
+      <div class="slideshow__vignette"></div>
+      <button class="slide-nav slide-nav--prev" id="prev-slide" aria-label="Previous photo">‹</button>
+      <button class="slide-nav slide-nav--next" id="next-slide" aria-label="Next photo">›</button>
+      <div class="slideshow__dots" id="slide-dots"></div>
+    </div>
+
+    <!-- Polaroid Cards Grid -->
+    <div class="polaroid-grid">
+      <div class="polaroid-card glass" data-img="images/1.jpg" data-caption="আমার মিষ্টি স্ত্রী">
+        <div class="polaroid-img">
+          <span class="photo-watermark">Reference Image</span>
+          <img src="images/1.jpg" alt="Memory 1">
+        </div>
+        <p class="polaroid-caption">আমার মিষ্টি প্রিয়তমা স্ত্রী</p>
+      </div>
+      <div class="polaroid-card glass" data-img="images/2.jpg" data-caption="আমাদের একসাথে পথচলা">
+        <div class="polaroid-img">
+          <span class="photo-watermark">Reference Image</span>
+          <img src="images/2.jpg" alt="Memory 2">
+        </div>
+        <p class="polaroid-caption">আমাদের ভালোবাসার গল্প</p>
+      </div>
+      <div class="polaroid-card glass" data-img="images/3.jpg" data-caption="চোখে চোখ রাখার মুহূর্ত">
+        <div class="polaroid-img">
+          <span class="photo-watermark">Reference Image</span>
+          <img src="images/3.jpg" alt="Memory 3">
+        </div>
+        <p class="polaroid-caption">চোখে চোখ রাখার অনুভূতি</p>
+      </div>
+      <div class="polaroid-card glass" data-img="images/4.jpg" data-caption="একসাথে পথচলা">
+        <div class="polaroid-img">
+          <span class="photo-watermark">Reference Image</span>
+          <img src="images/4.jpg" alt="Memory 4">
+        </div>
+        <p class="polaroid-caption">সারাজীবন সাথে থাকার অঙ্গীকার</p>
+      </div>
+      <div class="polaroid-card glass" data-img="images/5.jpg" data-caption="মায়াবী রূপ">
+        <div class="polaroid-img">
+          <span class="photo-watermark">Reference Image</span>
+          <img src="images/5.jpg" alt="Memory 5">
+        </div>
+        <p class="polaroid-caption">তোমার মায়াবী প্রতিটি রূপ</p>
+      </div>
+      <div class="polaroid-card glass" data-img="images/6.jpg" data-caption="আমার প্রিয়তমা স্ত্রী">
+        <div class="polaroid-img">
+          <span class="photo-watermark">Reference Image</span>
+          <img src="images/6.jpg" alt="Memory 6">
+        </div>
+        <p class="polaroid-caption">সবসময় তুমি আমার কাছে বিশেষ</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PAGE 4: LOVE STORY & REASONS (গল্প ও কারণ) ================= -->
+  <section id="page-story" class="page-section">
+    <div class="hero-header text-center">
+      <p class="eyebrow fade-in">Our Journey & Why I Love You</p>
+      <h1 class="hero__title fade-in"><span class="text-gradient">আমাদের ভালোবাসার জার্নি</span></h1>
+      <p class="hero__subtitle fade-in">কেন আমি আমার স্ত্রীকে এত ভালোবাসি? চলো জেনে নেয়া যাক...</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline-container">
+      <div class="timeline-item left glass fade-in">
+        <div class="timeline-badge">
+          <svg class="svg-icon-small" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="timeline-content">
+          <h3>প্রথম পরিচয়</h3>
+          <p>যেদিন তোমার সাথে প্রথম কথা হয়েছিল, সেদিন বুঝিনি যে এই মিষ্টি মানুষটিই একদিন আমার স্ত্রী হয়ে আমার ঘর আলো করবে।</p>
+        </div>
+      </div>
+      <div class="timeline-item right glass fade-in">
+        <div class="timeline-badge">
+          <svg class="svg-icon-small" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="timeline-content">
+          <h3>বিয়ের শুভ দিন</h3>
+          <p>কবুল বলে তোমার হাতটি নিজের হাতে তুলে নেওয়া আমার জীবনের সবচেয়ে পবিত্র ও সুন্দর মুহূর্ত।</p>
+        </div>
+      </div>
+      <div class="timeline-item left glass fade-in">
+        <div class="timeline-badge">
+          <svg class="svg-icon-small" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="timeline-content">
+          <h3>মিষ্টি সংসার ও সঙ্গী</h3>
+          <p>জীবন যত কঠিনই হোক না কেন, তোমার হাত ধরে চললে পৃথিবীর সবকিছু সহজ ও শান্তিময় মনে হয়।</p>
+        </div>
+      </div>
+      <div class="timeline-item right glass fade-in">
+        <div class="timeline-badge">
+          <svg class="svg-icon-small" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="timeline-content">
+          <h3>চিরদিনের ওয়াদা</h3>
+          <p>আজকের এই শুভ দিনে কথা দিচ্ছি, জীবনের শেষ নিঃশ্বাস পর্যন্ত তোমাকে এভাবেই ভালোবেসে যত্ন নিয়ে যাব।</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Love Reason Jar -->
+    <div class="love-jar-section text-center fade-in">
+      <h2 class="section-title">স্ত্রীকে ভালোবাসার ১০০টি কারণ</h2>
+      <p class="section-sub">নিচের বয়ামে চাপ দাও এবং প্রতিদিনের একটি নতুন ভালোবাসার বার্তা দেখো!</p>
+      
+      <div class="love-jar" id="love-jar">
+        <div class="jar-lid"></div>
+        <div class="jar-body">
+          <div class="floating-notes">
+            <svg class="svg-icon-inline" viewBox="0 0 24 24" fill="#ff2a6d"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <button id="draw-card-btn" class="btn btn--primary btn--glow margin-top-20">
+        <span>একটি বার্তা তোলো</span>
+      </button>
+
+      <!-- Selected Reason Card Modal/Container -->
+      <div id="reason-display" class="reason-card glass margin-top-20" hidden>
+        <p id="reason-bangla" class="reason-text bangla-font"></p>
+        <p id="reason-english" class="reason-subtext"></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= PAGE 5: CELEBRATION & CAKE (উৎসব) ================= -->
+  <section id="page-celebrate" class="page-section">
+    <div class="hero-header text-center">
+      <p class="eyebrow fade-in">Make A Wish & Blow The Candle</p>
+      <h1 class="hero__title fade-in"><span class="text-gradient">শুভ জন্মদিন, আমার স্ত্রী!</span> 🎂</h1>
+      <p class="hero__subtitle fade-in">মোমবাতিটি ফু দিয়ে নিভিয়ে ফেলো এবং ভালোবাসার মনের ইচ্ছা পূরণ করো!</p>
+    </div>
+
+    <!-- Birthday Cake -->
+    <div class="cake-container text-center fade-in">
+      <div class="cake" id="cake">
+        <div class="plate"></div>
+        <div class="layer layer-bottom"></div>
+        <div class="layer layer-middle"></div>
+        <div class="layer layer-top"></div>
+        <div class="icing"></div>
+        <div class="drips">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+        <!-- Candle -->
+        <div class="candle" id="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+      </div>
+      <p class="cake-hint" id="cake-hint">মোমবাতির ওপর ক্লিক করো (অথবা ফু দাও) মোমবাতিটি নেভাতে!</p>
+    </div>
+
+    <!-- Unbox Gift Feature -->
+    <div class="gift-section text-center margin-top-40 fade-in">
+      <h2 class="section-title">তোমার সারপ্রাইজ গিফট</h2>
+      <div class="gift-box-interactive" id="gift-box">
+        <svg viewBox="0 0 64 64" fill="none" class="gift-svg-icon-large">
+          <rect x="8" y="24" width="48" height="34" rx="4" fill="url(#giftGrad2)" stroke="#ffd700" stroke-width="2"/>
+          <path d="M8 24h48v8H8z" fill="#ff2a6d"/>
+          <path d="M32 24v34" stroke="#ffd700" stroke-width="4"/>
+          <path d="M32 24C24 16 16 20 22 24h10zM32 24C40 16 48 20 42 24H32z" fill="#ffd700"/>
+          <defs>
+            <linearGradient id="giftGrad2" x1="8" y1="24" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2b0b1e"/>
+              <stop offset="1" stop-color="#e91e63"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="gift-hint">উপহারের বাক্সে ক্লিক করে সারপ্রাইজটি খোলো!</p>
+    </div>
+
+    <!-- Wish Wall -->
+    <div class="wish-wall-section glass margin-top-40 fade-in">
+      <h2 class="section-title text-center">ভালোবাসার বেলুন ও উইশ ওয়াল</h2>
+      <p class="text-center">তোমার মনের মিষ্টি ইচ্ছাটি এখানে লিখে বেলুনটি আকাশে বাড়িয়ে দাও!</p>
+
+      <div class="wish-input-group">
+        <input type="text" id="wish-input" placeholder="তোমার ইচ্ছাটি লেখো (যেমন: সারাজীবন তোমার সাথে থাকতে চাই)...">
+        <button id="send-wish-btn" class="btn btn--primary">উড়িয়ে দাও</button>
+      </div>
+
+      <div class="wish-cloud" id="wish-cloud"></div>
+    </div>
+
+    <!-- Grand Celebrate Action Buttons -->
+    <div class="celebrate-actions text-center margin-top-40 fade-in">
+      <button id="celebrate-btn" class="btn btn--primary btn--glow">
+        <span>কনফেটি ও ভালোবাসার বৃষ্টি ছড়াও!</span>
+      </button>
+      <button id="restart-btn" class="btn btn--ghost">
+        <span>পুনরায় শুরু করো</span>
+      </button>
+    </div>
+
+    <footer class="footer text-center">
+      <p>crafted with all my love for you by <a href="https://utsoportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="creator-link">Utso Gharami</a></p>
+    </footer>
+  </section>
+
+</main>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" hidden>
+  <button id="lightbox-close" class="lightbox__close" aria-label="Close">×</button>
+  <img id="lightbox-img" src="" alt="Full-screen memory">
+  <p id="lightbox-caption" class="lightbox__caption"></p>
+</div>
+
+<!-- Secret Gift Certificate Modal -->
+<div id="gift-modal" class="gift-modal" hidden>
+  <div class="gift-modal__card glass">
+    <button id="gift-modal-close" class="gift-modal__close">×</button>
+    <div class="certificate">
+      <div class="certificate__badge">
+        <svg class="svg-icon-large" viewBox="0 0 24 24" fill="#ffd700"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h2>Best Wife Certificate</h2>
+      <p class="certificate__sub">পৃথিবীর সবচেয়ে সুন্দর ও প্রিয়তমা স্ত্রীকে দেওয়া হলো</p>
+      <div class="certificate__divider">✦ ✦ ✦</div>
+      <p class="certificate__body">
+        "এই সার্টিফিকেট প্রমাণ করে যে তুমি আমার জীবনের সবচেয়ে বড় প্রাপ্তি। আমার অর্ধাঙ্গিনী হিসেবে তোমার জন্য আমার হৃদয়ের প্রতিটি কোণে জমে আছে সীমাহীন ভালোবাসা।"
+      </p>
+      <div class="certificate__signature">
+        <p>চিরদিনের জন্য তোমার স্বামী,</p>
+        <h4><a href="https://utsoportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">উৎস (Utso Gharami)</a></h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- External confetti library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
